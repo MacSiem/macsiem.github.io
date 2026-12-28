@@ -37,7 +37,8 @@
         <p>ElektroMap to aplikacja typu local-first. Twoje dane (plany budynku, punkty, kable, bezpieczniki, notatki, zdjęcia, ustawienia) są przechowywane <strong>lokalnie na Twoim urządzeniu</strong>. Aplikacja działa offline i nie wymaga konta.</p>
 
         <h2>3. Synchronizacja urządzeń (opcjonalna, Premium)</h2>
-        <p>Użytkownicy Premium mogą opcjonalnie sparować swoje urządzenia (np. telefon i przeglądarkę) kodem lub kodem QR, aby współdzieliły tę samą treść. Synchronizacja jest <strong>szyfrowana end-to-end</strong>: dane są szyfrowane na Twoim urządzeniu, a serwer przekazujący przechowuje wyłącznie zaszyfrowane obiekty, których <strong>nie może odczytać</strong> — klucz szyfrujący nigdy nie opuszcza Twoich urządzeń. Parowanie możesz w każdej chwili rozłączyć w aplikacji. Bez włączenia synchronizacji żadne dane nie opuszczają urządzenia.</p>
+        <p>Użytkownicy Premium mogą opcjonalnie sparować swoje urządzenia (np. telefon i przeglądarkę) kodem lub kodem QR, aby współdzieliły tę samą treść. Synchronizacja jest <strong>szyfrowana end-to-end</strong>: dane są szyfrowane na Twoim urządzeniu, a serwer przekazujący przechowuje zaszyfrowane obiekty treści, których <strong>nie może odczytać</strong>, oraz widoczne metadane techniczne, takie jak nazwy, identyfikatory i kursory — klucz szyfrujący nigdy nie opuszcza Twoich urządzeń. Parowanie możesz w każdej chwili rozłączyć w aplikacji. Bez włączenia synchronizacji ta ścieżka nie wysyła treści planów i zdjęć; komunikaty, diagnostyka i reklamy mogą przesyłać odrębne dane techniczne.</p>
+        <p>Opcjonalne parowanie urządzeń i synchronizacja korzystają z Cloudflare Workers, D1 oraz R2. Urządzenia wysyłają kody parowania, identyfikatory instalacji, tokeny uwierzytelniające, nazwy urządzeń oraz kursory synchronizacji. Cloudflare przechowuje zaszyfrowane obiekty i metadane routingu. Żądania ujawniają usłudze sieciowy adres IP. Cloudflare korzysta z globalnej sieci; przetwarzanie może odbywać się poza EOG, w tym w USA.</p>
 
         <h2>4. Reklamy (Unity Ads)</h2>
         <p>Bezpłatna wersja aplikacji może wyświetlać reklamy banerowe dostarczane przez <strong>Unity Ads</strong> (Unity Technologies). Unity Ads może używać identyfikatora reklamowego urządzenia i technicznych sygnałów reklamowych do dostarczania i pomiaru reklam, ograniczania ich częstotliwości, zapobiegania nadużyciom oraz atrybucji. Na Androidzie aplikacja deklaruje uprawnienie AD_ID. Na iOS przed inicjalizacją Unity Ads aplikacja sprawdza status systemowej zgody App Tracking Transparency (ATT), a gdy jest wymagane — wyświetla systemowy monit; odmowa nie blokuje działania aplikacji, a do Unity Ads przekazywane są ustawienia zgody ograniczające reklamy behawioralne. Szczegóły: <a href="https://unity.com/legal/privacy-policy">Polityka prywatności Unity</a>. Zakup Premium usuwa reklamy.</p>
@@ -48,12 +49,12 @@
         <h2>6. Diagnostyka awarii (Sentry)</h2>
         <p>W wersjach produkcyjnych aplikacja używa <strong>Sentry</strong> do wykrywania awarii, problemów ze stabilnością i ograniczonych danych o wydajności. Sentry może otrzymać techniczne dane diagnostyczne, takie jak wersja aplikacji i systemu, model urządzenia, platforma, ślad stosu oraz czas zdarzenia. ElektroMap nie dołącza zrzutów ekranu, hierarchii widoków ani danych użytkownika; usuwa ścieżki oraz odwołania do plików i zdjęć przed wysłaniem. Treść planów, zdjęć i notatek nie jest przekazywana do Sentry. Szczegóły: <a href="https://sentry.io/privacy/">Polityka prywatności Sentry</a>.</p>
 
-        <h2>7. Czego nie zbieramy</h2>
+        <h2>7. Ograniczenia danych i odbiorcy usług</h2>
         <ul>
-            <li>Nie zbieramy danych osobowych (imię, e-mail, telefon) — aplikacja nie ma kont użytkowników.</li>
-            <li>Nie zbieramy lokalizacji ani kontaktów.</li>
+            <li>Aplikacja nie ma kont użytkowników i nie wymaga rejestracji adresem e-mail ani numerem telefonu. Opcjonalne parowanie/synchronizacja wysyła do Cloudflare wybraną nazwę wyświetlaną i identyfikatory; żądania ujawniają też sieciowy adres IP. Te wartości mogą być danymi osobowymi.</li>
+            <li>Nie zbieramy precyzyjnej lokalizacji GPS ani listy kontaktów. Usługi reklamowe i sieciowe mogą przetwarzać sygnały na poziomie kraju oraz adresy IP zgodnie z opisem wyżej.</li>
             <li>Treść Twoich planów, zdjęć i notatek nigdy nie trafia do nas w postaci możliwej do odczytania.</li>
-            <li>Nie sprzedajemy Twoich danych. Dane mogą być przetwarzane wyłącznie przez opisane wyżej usługi niezbędne do reklam i diagnostyki.</li>
+            <li>Nie sprzedajemy Twoich danych. Dane mogą być przetwarzane przez opisane w tej polityce usługi reklam, diagnostyki, zakupów, komunikatów i opcjonalnego parowania/synchronizacji Cloudflare.</li>
         </ul>
 
         <h2>8. Dzieci</h2>
@@ -79,7 +80,8 @@
         <p>ElektroMap is a local-first app. Your data (building plans, points, cables, breakers, notes, photos, settings) is stored <strong>locally on your device</strong>. The app works offline and requires no account.</p>
 
         <h2>3. Device sync (optional, Premium)</h2>
-        <p>Premium users may optionally pair their devices (e.g. phone and browser) with a code or QR code so they share the same content. Sync is <strong>end-to-end encrypted</strong>: data is encrypted on your device and the relay server stores only encrypted objects it <strong>cannot read</strong> — the encryption key never leaves your devices. You can unpair at any time in the app. Without enabling sync, no data leaves your device.</p>
+        <p>Premium users may optionally pair their devices (e.g. phone and browser) with a code or QR code so they share the same content. Sync is <strong>end-to-end encrypted</strong>: data is encrypted on your device and the relay stores encrypted content objects it <strong>cannot read</strong>, alongside visible technical metadata such as names, identifiers and cursors — the encryption key never leaves your devices. You can unpair at any time in the app. Without enabling sync, plan/photo content is not transferred by this sync path; announcements, diagnostics and ads can send separate technical data.</p>
+        <p>Optional device pairing and synchronization use Cloudflare Workers, D1 and R2. Devices send pairing codes, installation identifiers, authentication tokens, device display names and synchronization cursors. Cloudflare stores encrypted objects and their routing metadata. Requests expose the network IP address to the service. Cloudflare operates a global network; processing may take place outside the EEA, including the USA.</p>
 
         <h2>4. Advertising (Unity Ads)</h2>
         <p>The free version of the app may show banner ads served by <strong>Unity Ads</strong> (Unity Technologies). Unity Ads may use the device advertising identifier and technical advertising signals to deliver and measure ads, limit their frequency, prevent fraud and perform attribution. On Android the app declares the AD_ID permission. On iOS, before Unity Ads is initialized, the app checks the system App Tracking Transparency (ATT) permission and, when required, shows the system prompt; refusing permission does not block the app, and the consent settings sent to Unity Ads limit behavioural advertising. See the <a href="https://unity.com/legal/privacy-policy">Unity Privacy Policy</a> for details. Purchasing Premium removes ads.</p>
@@ -90,12 +92,12 @@
         <h2>6. Crash diagnostics (Sentry)</h2>
         <p>Production builds use <strong>Sentry</strong> to detect crashes, stability problems and limited performance data. Sentry may receive technical diagnostic data such as the app and operating-system version, device model, platform, stack trace and event time. ElektroMap does not attach screenshots, view hierarchies or user data, and removes file paths and references to files or images before an event is sent. The contents of plans, photos and notes are not sent to Sentry. See the <a href="https://sentry.io/privacy/">Sentry Privacy Policy</a> for details.</p>
 
-        <h2>7. What we do NOT collect</h2>
+        <h2>7. Data limits and service recipients</h2>
         <ul>
-            <li>No personal data (name, e-mail, phone) — the app has no user accounts.</li>
-            <li>No location data and no contacts.</li>
+            <li>The app has no user accounts and does not require registration with an e-mail address or phone number. Optional pairing/sync sends your chosen display name and identifiers to Cloudflare; requests also expose your network IP address. These values can be personal data.</li>
+            <li>No precise GPS location or contacts list is collected. Advertising and network services may process country-level signals and IP addresses as described above.</li>
             <li>The content of your plans, photos and notes never reaches us in readable form.</li>
-            <li>We do not sell your data. Data may only be processed by the advertising and diagnostic services described above.</li>
+            <li>We do not sell your data. Data may be processed by the advertising, diagnostic, purchase, announcement and optional Cloudflare pairing/sync services described in this policy.</li>
         </ul>
 
         <h2>8. Children</h2>
